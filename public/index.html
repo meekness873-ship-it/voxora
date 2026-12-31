@@ -1,0 +1,182 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Voxora</title><style>
+:root{--bg:#050607;--t:#f1f4f5;--m:#97a1a6;--g:rgba(190,215,225,.07);--e:rgba(255,255,255,.14);--a:#8fe3d6;--r:#56656b}
+.light{--bg:#dfe6e8;--t:#10181b;--m:#526066;--g:rgba(255,255,255,.42);--e:rgba(255,255,255,.8);--a:#08796c;--r:#fff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;transition:background .4s,color .4s}
+svg.bg{position:fixed;inset:-10%;width:120%;height:120%;z-index:-1;filter:blur(14px);animation:drift 16s ease-in-out infinite alternate;will-change:transform}canvas{display:block;width:100%;height:90px;margin:8px 0}
+@keyframes drift{to{transform:translate(-4%,3%) rotate(7deg)}}
+.glass{background:linear-gradient(150deg,var(--g),transparent 60%),var(--g);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1px solid var(--e);box-shadow:inset 0 1px 0 var(--e),inset 0 -12px 28px -20px var(--e),0 18px 40px -22px #000}
+main{max-width:760px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) 16px 120px;transition:padding .45s}
+h1{font-size:30px;letter-spacing:-.03em;margin-bottom:4px}h2{font-size:17px;margin:24px 0 10px}p,small{color:var(--m)}
+.card{border-radius:24px;padding:18px;margin-top:12px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.grid .card{margin:0;text-align:left}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;background:var(--g);border:1px solid var(--e);border-radius:16px;padding:11px 16px;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+button:active{transform:scale(.93)}.pri{background:var(--t);color:var(--bg);font-weight:600}.on{border-color:var(--a);box-shadow:0 0 0 1px var(--a)}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+textarea,input[type=text],select{width:100%;background:var(--g);border:1px solid var(--e);border-radius:16px;padding:12px;margin-top:10px}select option{color:#000}input[type=range]{width:100%;accent-color:var(--a)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.wave{display:flex;gap:4px;height:56px;align-items:center;justify-content:center;margin:14px 0 4px}.wave i{width:4px;height:100%;border-radius:4px;background:var(--a);transform:scaleY(.12);transition:transform .3s}
+.live i{animation:w .8s ease-in-out infinite alternate}@keyframes w{to{transform:scaleY(1)}}
+.in>*{animation:up .7s cubic-bezier(.16,1,.3,1) both}.in>:nth-child(n+3){animation-delay:.07s}.in>:nth-child(n+5){animation-delay:.14s}
+@keyframes up{from{opacity:0;transform:translate3d(var(--dx,0),14px,0) scale(.98)}}
+nav{position:fixed;z-index:5;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:auto;border-radius:32px;padding:6px;display:flex;touch-action:none}
+nav button{flex:1;position:relative;z-index:1;border:0;background:none;padding:7px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--m);white-space:nowrap}nav button.on{box-shadow:none;color:var(--t)}
+nav svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#lens{position:absolute;left:0;top:0;will-change:transform;border-radius:26px;background:linear-gradient(var(--e),var(--g));border:1px solid var(--e);box-shadow:inset 0 1px 1px var(--e),0 6px 16px -8px #000;transition:transform .6s cubic-bezier(.22,1.25,.36,1),width .45s,height .45s;pointer-events:none}
+#tog,.brand{display:none}
+#toast{position:fixed;z-index:9;left:50%;top:calc(14px + env(safe-area-inset-top));padding:10px 18px;border-radius:99px;transform:translate(-50%,-160%);opacity:0;transition:.4s;width:max-content;max-width:90%}#toast.show{transform:translate(-50%,0);opacity:1}
+#splash{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-content:center;text-align:center;animation:bye .5s 1.3s forwards}@keyframes bye{to{opacity:0;visibility:hidden}}
+audio{width:100%;margin-top:10px}
+@media(min-width:820px){nav{top:16px;bottom:16px;left:16px;right:auto;width:74px;margin:0;flex-direction:column;gap:4px;padding:10px;transition:width .45s cubic-bezier(.3,1.2,.4,1)}
+nav button{flex:none;flex-direction:row;gap:14px;height:48px;padding:0 15px;font-size:14px}nav span{opacity:0;transition:.25s;pointer-events:none}
+nav button:not(#tog):hover span{opacity:1;position:absolute;left:66px;background:var(--t);color:var(--bg);padding:4px 10px;border-radius:9px}
+.open nav{width:236px}.open .brand span{opacity:1}.open nav button span{opacity:1!important;position:static!important;background:none!important;color:inherit!important;padding:0!important}
+#tog{display:flex;margin-top:auto}.open #tog svg{transform:rotate(180deg)}.brand{display:block;font-weight:700;font-size:20px;padding:6px 16px 16px}main{padding-left:110px;max-width:900px}.open main{padding-left:272px;max-width:1060px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}.calm *{animation:none!important;transition:none!important}.calm #splash{display:none}
+</style></head><body>
+<svg class="bg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" fill="none" style="stroke:var(--r)"><path d="M-60 620C90 330 330 260 310 480S80 560 130 260 300 20 470 90" stroke-width="54" opacity=".7"/><path d="M-40 140C140 40 190 330 460 300" stroke-width="22" opacity=".6"/><path d="M0 850C110 640 260 760 450 560" stroke-width="80" opacity=".45"/></svg>
+<div id="splash"><h1>Voxora</h1><p>Your voice, your creativity</p></div>
+<main id="view"></main><nav class="glass" id="nav" aria-label="Main"></nav><div id="toast" class="glass" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),TTS=window.speechSynthesis;
+let S={name:'Creator',light:false,calm:false,open:false,text:'',rate:1,pitch:1,voice:'',mine:[],scripts:[],projects:[],fav:[]};
+try{Object.assign(S,JSON.parse(localStorage.voxora||'{}'))}catch(e){}
+const save=()=>{try{localStorage.voxora=JSON.stringify(S)}catch(e){toast('Storage is full or blocked')}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+const PRESETS=[['Adaeze',.92,1.15,'Nigerian, storytelling','Nigerian'],['Tunde',.95,.8,'Nigerian, narrator','Nigerian'],['Amara',.9,1.05,'African, educational','African'],['Oliver',1,.9,'British, narrator','British'],['Maya',1.08,1.2,'American, commercial','American'],['Pip',1.15,1.9,'Cartoon, entertainment','Cartoon']];
+let filter='All';
+const FX={Original:1,Deep:.78,Chipmunk:1.45,Robot:1,Echo:1,Phone:1,Reverse:1,Radio:1,Underwater:1,Giant:.6};
+const TABS=[['Home','M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z'],['Discover','M12 3a9 9 0 100 18 9 9 0 000-18zm4 5l-2 6-6 2 2-6z'],['Studio','M12 3a3 3 0 013 3v5a3 3 0 01-6 0V6a3 3 0 013-3zM5 11a7 7 0 0014 0M12 18v3'],['Library','M4 4v16M9 4v16M14 5l5 15'],['Profile','M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c1-8 15-8 16 0']];
+const icon=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+const bars=()=>'<canvas id="wv" aria-hidden="true"></canvas>';
+let tab=0,mode=0,recs=[],db,mr,fx='Original',take,q='';
+const card=h=>`<section class="glass card">${h}</section>`;
+const voiceCard=(v,i,own)=>`<div class="glass card"><b>${esc(v[0])}</b><br><small>${esc(v[3])}</small><div class="row"><button data-a="try" data-i="${i}" data-o="${own}">Play</button><button data-a="use" data-i="${i}" data-o="${own}">Use</button>${own?'':`<button data-a="fav" data-i="${i}" aria-label="Favourite">${S.fav.includes(v[0])?'♥':'♡'}</button>`}${own?`<button data-a="delv" data-i="${i}">Delete</button>`:''}</div></div>`;
+const V=[
+()=>`<h1>Good ${['morning','afternoon','evening'][(new Date().getHours()>11)+(new Date().getHours()>16)]}, ${esc(S.name)}</h1><p>What will you make today?</p>${card(`<b>Start creating</b>${bars()}<div class="row"><button class="pri" data-a="gen">Text to speech</button><button data-a="trans">Change my voice</button><button data-a="imp">Import a voice</button></div>`)}<h2>Recent speech</h2>${S.projects.slice(0,4).map((p,i)=>card(`${esc(p[0].slice(0,60))}<div class="row"><button data-a="replay" data-i="${i}">Play again</button></div>`)).join('')}<h2>Saved</h2>${recs.length||S.scripts.length?card(`${S.scripts.length} saved scripts, ${recs.length} recordings<div class="row"><button data-a="go" data-i="3">Open library</button></div>`):card('<p>Nothing yet. Your saved scripts and recordings show up here.</p>')}`,
+()=>`<h1>Discover</h1><p>Voice styles that run on your device.</p><input type="text" id="q" placeholder="Search styles" value="${esc(q)}"><div class="row">${['All','Favourites','Nigerian','African','British','American','Cartoon'].map(f=>`<button data-a="filter" data-i="${f}" class="${f==filter?'on':''}">${f}</button>`).join('')}</div><p>Styles change pitch and speed only. Accents come from your device voice.</p><h2>Styles</h2><div class="grid">${PRESETS.map((v,i)=>(filter=='All'||filter==v[4]||filter=='Favourites'&&S.fav.includes(v[0]))&&(v[0]+v[3]).toLowerCase().includes(q.toLowerCase())?voiceCard(v,i,0):'').join('')}</div>`,
+()=>`<h1>Studio</h1><div class="row"><button data-a="mode" data-i="0" class="${mode?'':'on'}">Generate</button><button data-a="mode" data-i="1" class="${mode==1?'on':''}">Transform</button><button data-a="mode" data-i="2" class="${mode==2?'on':''}">Voice match</button></div>`+(mode==2?card(`<b>Match a voice from your audio</b><p>Pick 10 to 30 seconds of one person speaking. Voxora copies how high or low it is, not the exact voice.</p>${bars()}<div class="row"><button data-a="pick" class="pri">Import audio</button><button data-a="rec">${mr?'Stop recording':'Record instead'}</button></div><input type="file" accept="audio/*" id="file" hidden><input type="text" id="vname" maxlength="30" placeholder="Name this voice"><label class="row"><input type="checkbox" id="ok"> It is my voice, or I have permission</label><div class="row"><button data-a="match" class="pri">Create voice</button></div><small>${take?'Audio ready':'No audio yet'}</small>`):mode?
+card(`<b>Record, then pick an effect</b>${bars()}<div class="row"><button class="pri" data-a="rec">${mr?'Stop recording':'Start recording'}</button><label><input type="file" accept="audio/*" id="file" hidden><button data-a="pick">Import audio</button></label></div><div class="row">${Object.keys(FX).map(f=>`<button data-a="fx" data-i="${f}" class="${f==fx?'on':''}">${f}</button>`).join('')}</div><div class="row"><button data-a="render" class="pri">Apply and save</button></div><small>${take?'Audio ready':'No audio yet'}</small>`):
+card(`<textarea id="text" rows="6" maxlength="3000" placeholder="Type what you want to hear">${esc(S.text)}</textarea><small id="count">${S.text.length}/3000</small><select id="style" aria-label="Voice style"><option value="">Choose a voice style or your matched voice</option>${[...S.mine,...PRESETS].map((v,i)=>`<option value="${i}">${esc(v[0])}</option>`).join('')}</select><select id="voice" aria-label="Device voice"><option value="">Default device voice</option>${(TTS?TTS.getVoices():[]).map(v=>`<option ${v.name==S.voice?'selected':''}>${esc(v.name)}</option>`).join('')}</select>${['rate','pitch'].map(k=>`<div class="row"><small>${k=='rate'?'Speed':'Pitch'}</small><input type="range" data-k="${k}" min=".5" max="${k=='rate'?1.8:2}" step=".05" value="${S[k]}"></div>`).join('')}${bars()}<div class="row"><button class="pri" data-a="speak">Play speech</button><button data-a="stop">Stop</button><button data-a="script">Save script</button><button data-a="mine">Save voice style</button></div>`)),
+()=>`<h1>Library</h1><h2>My voice styles</h2>${S.mine.length?`<div class="grid">${S.mine.map((v,i)=>voiceCard(v,i,1)).join('')}</div>`:card('<p>Save a speed and pitch mix in Studio to keep it here.</p>')}<h2>Scripts</h2>${S.scripts.map((s,i)=>card(`${esc(s.slice(0,90))}<div class="row"><button data-a="open" data-i="${i}">Open</button><button data-a="dels" data-i="${i}">Delete</button></div>`)).join('')||card('<p>No scripts saved.</p>')}<h2>Recordings</h2>${recs.map(r=>card(`<b>${esc(r.name)}</b><audio controls src="${r.url}"></audio><div class="row"><a href="${r.url}" download="voxora-${r.id}.wav" style="color:var(--a)">Download WAV</a><button data-a="delr" data-i="${r.id}">Delete</button></div>`)).join('')||card('<p>Record something in Studio.</p>')}`,
+()=>`<h1>Profile</h1>${card(`<small>Display name</small><input type="text" id="name" maxlength="24" value="${esc(S.name)}">`)}${card(`<div class="row"><button data-a="set" data-i="light">${S.light?'Use dark mode':'Use light mode'}</button><button data-a="set" data-i="calm">${S.calm?'Turn animations on':'Reduce motion'}</button></div>`)}${card('<b>Privacy</b><p>Scripts and recordings stay on this device. Nothing is uploaded.</p><div class="row"><button data-a="wipe">Erase all data</button></div>')}`];
+function lens(){const b=$('#nav [data-t="'+tab+'"]'),l=$('#lens');Object.assign(l.style,{transform:`translate3d(${b.offsetLeft}px,${b.offsetTop}px,0)`,width:b.offsetWidth+'px',height:b.offsetHeight+'px'})}
+function render(anim){document.body.className=[S.light&&'light',S.calm&&'calm',S.open&&'open'].filter(Boolean).join(' ');const v=$('#view');v.className='';v.innerHTML=V[tab]();if(anim){void v.offsetWidth;v.className='in'}document.querySelectorAll('[data-t]').forEach(b=>{b.classList.toggle('on',b.dataset.t==tab);b.setAttribute('aria-current',b.dataset.t==tab)});lens()}
+function go(i){if(i==tab)return;if(mr)mr.stop();TTS?.cancel();wave(0);document.body.style.setProperty('--dx',(i>tab?28:-28)+'px');tab=i;navigator.vibrate&&navigator.vibrate(8);render(1);scrollTo(0,0)}
+$('#nav').innerHTML='<div class="brand">V<span>oxora</span></div><i id="lens"></i>'+TABS.map((t,i)=>`<button data-t="${i}" aria-label="${t[0]}">${icon(t[1])}<span>${t[0]}</span></button>`).join('')+`<button id="tog" aria-label="Expand sidebar">${icon('M9 5l7 7-7 7')}<span>Collapse</span></button>`;
+const nav=$('#nav');let drag=0;
+nav.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='tog'){S.open=!S.open;save();document.body.classList.toggle('open');setTimeout(lens,460)}else go(+b.dataset.t)};
+nav.onpointerdown=e=>{if(innerWidth<820)drag=e.clientX};
+addEventListener('pointermove',e=>{if(!drag||Math.abs(e.clientX-drag)<8)return;const b=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-t]');if(b)go(+b.dataset.t)});
+addEventListener('pointerup',()=>drag=0);addEventListener('pointercancel',()=>drag=0);addEventListener('resize',lens);
+let level=0,amp=0,an,actx;const wave=on=>level=on?1:0;
+(function draw(t){const c=$('#wv');if(c){const w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;if(c.width!=w*d){c.width=w*d;c.height=h*d}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);let l=level;if(an){const a=new Uint8Array(an.fftSize);an.getByteTimeDomainData(a);l=Math.min(1,Math.max(...a.map(n=>Math.abs(n-128)))/50)}amp+=(l-amp)*.08;x.strokeStyle=getComputedStyle(document.body).getPropertyValue('--a');x.lineWidth=1.5;for(let k=0;k<5;k++){x.globalAlpha=1-k*.18;x.beginPath();for(let p=0;p<=w;p+=4){const y=h/2+Math.sin(p/34+(S.calm?0:t/520)+k*.6)*Math.sin(Math.PI*p/w)*h*(.1+amp*.34);p?x.lineTo(p,y):x.moveTo(p,y)}x.stroke()}}requestAnimationFrame(draw)})(0);
+async function match(){if(!take)return toast('Import or record audio first');const name=$('#vname').value.trim();if(!name)return toast('Name this voice');if(!$('#ok').checked)return toast('Confirm you have permission');try{const ac=new AudioContext(),b=await ac.decodeAudioData(await take.arrayBuffer());ac.close();const src=b.getChannelData(0),step=Math.round(b.sampleRate/8000),sr=b.sampleRate/step,x=[];for(let i=0;i<Math.min(src.length,sr*step*30);i+=step)x.push(src[i]);const found=[];for(let s=0;s+1024<x.length;s+=1024){let e=0;for(let i=0;i<800;i++)e+=x[s+i]**2;if(e/800<.0003)continue;const c=[];for(let lag=Math.floor(sr/400);lag<=Math.ceil(sr/70)&&s+800+lag<x.length;lag++){let n=0,f=0;for(let i=0;i<800;i++){n+=x[s+i]*x[s+i+lag];f+=x[s+i+lag]**2}c.push([lag,n/Math.sqrt(e*f||1)])}const top=Math.max(...c.map(v=>v[1]));if(top<.6)continue;let k=c.findIndex(v=>v[1]>top*.9);while(c[k+1]&&c[k+1][1]>c[k][1])k++;found.push(sr/c[k][0])}if(found.length<5)return toast('Not enough clear speech in that audio');found.sort((a,b)=>a-b);const hz=Math.round(found[found.length>>1]),pitch=+Math.max(.5,Math.min(2,hz/170)).toFixed(2);S.mine.unshift([name,1,pitch,`Matched at ${hz} Hz`]);S.rate=1;S.pitch=pitch;save();take=null;mode=0;render(1);toast('Voice ready. Type and press Play')}catch(e){toast('That audio could not be read')}}
+function speak(text,rate,pitch){if(!TTS)return toast('This app wrapper has no speech engine');TTS.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=rate;u.pitch=pitch;const v=TTS.getVoices().find(v=>v.name==S.voice);if(v)u.voice=v;u.onstart=()=>wave(1);u.onend=u.onerror=()=>wave(0);TTS.speak(u)}
+const store=m=>db.transaction('r',m).objectStore('r');
+function load(){if(!db)return;store('readonly').getAll().onsuccess=e=>{recs.forEach(r=>URL.revokeObjectURL(r.url));recs=e.target.result.reverse().map(r=>({...r,url:URL.createObjectURL(r.blob)}));if(tab==0||tab==3)render()}}
+try{const o=indexedDB.open('voxora',1);o.onupgradeneeded=()=>o.result.createObjectStore('r',{keyPath:'id'});o.onsuccess=()=>{db=o.result;load()}}catch(e){}
+function wav(b){const n=b.length,d=b.getChannelData(0),v=new DataView(new ArrayBuffer(44+n*2)),w=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));w(0,'RIFF');v.setUint32(4,36+n*2,1);w(8,'WAVEfmt ');v.setUint32(16,16,1);v.setUint16(20,1,1);v.setUint16(22,1,1);v.setUint32(24,b.sampleRate,1);v.setUint32(28,b.sampleRate*2,1);v.setUint16(32,2,1);v.setUint16(34,16,1);w(36,'data');v.setUint32(40,n*2,1);for(let i=0;i<n;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,d[i]))*32767,1);return new Blob([v],{type:'audio/wav'})}
+async function apply(){if(!take)return toast('Record or import audio first');if(!db)return toast('Storage is unavailable here');try{const ac=new AudioContext(),buf=await ac.decodeAudioData(await take.arrayBuffer());ac.close();if(fx=='Reverse')for(let c=0;c<buf.numberOfChannels;c++)buf.getChannelData(c).reverse();const r=FX[fx],o=new OfflineAudioContext(1,Math.ceil(buf.sampleRate*(buf.duration/r+(fx=='Echo'?1:0))),buf.sampleRate),s=o.createBufferSource(),g=o.createGain();s.buffer=buf;s.playbackRate.value=r;
+const F={Phone:['bandpass',1600],Radio:['highpass',900],Underwater:['lowpass',500]}[fx];if(F){const f=o.createBiquadFilter();f.type=F[0];f.frequency.value=F[1];f.Q.value=1.2;s.connect(f).connect(g)}else s.connect(g);
+if(fx=='Robot'){g.gain.value=0;const l=o.createOscillator();l.frequency.value=55;l.connect(g.gain);l.start()}
+if(fx=='Echo'){const d=o.createDelay(),k=o.createGain();d.delayTime.value=.24;k.gain.value=.4;g.connect(d).connect(k).connect(d);k.connect(o.destination)}
+g.connect(o.destination);s.start();const blob=wav(await o.startRendering()),id=Date.now();store('readwrite').put({id,name:fx+' take, '+new Date().toLocaleString(),blob}).onsuccess=()=>{load();toast('Saved to Library')}}catch(e){toast('That audio could not be processed')}}
+async function record(){if(mr){mr.stop();return}try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),parts=[];mr=new MediaRecorder(st);actx=new AudioContext();actx.resume();an=actx.createAnalyser();actx.createMediaStreamSource(st).connect(an);mr.ondataavailable=e=>parts.push(e.data);mr.onstop=()=>{take=new Blob(parts,{type:mr.mimeType});st.getTracks().forEach(t=>t.stop());actx.close();an=mr=null;if(tab==2)render()};mr.start();render()}catch(e){toast('Allow microphone access to record')}}
+$('#view').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=b.dataset.i,list=+b.dataset.o?S.mine:PRESETS;
+if(a=='imp'){mode=2;go(2)}else if(a=='match')match();else if(a=='filter'){filter=i;render()}else if(a=='fav'){const n=PRESETS[i][0];S.fav=S.fav.includes(n)?S.fav.filter(v=>v!=n):[...S.fav,n];save();render()}else if(a=='replay')speak(...S.projects[i]);else if(a=='go')go(+i);else if(a=='gen'||a=='trans'){mode=a=='trans'?1:0;go(2)}
+else if(a=='mode'){mode=+i;render(1)}else if(a=='try')speak('Hi, this is the '+list[i][0]+' style.',list[i][1],list[i][2]);
+else if(a=='use'){S.rate=list[i][1];S.pitch=list[i][2];save();mode=0;go(2)}
+else if(a=='speak')S.text.trim()?(speak(S.text,S.rate,S.pitch),S.projects=[[S.text,S.rate,S.pitch],...S.projects].slice(0,20),save()):toast('Type some text first');
+else if(a=='stop'){TTS?.cancel();wave(0)}
+else if(a=='script'){if(!S.text.trim())return toast('Type some text first');S.scripts.unshift(S.text);save();toast('Script saved')}
+else if(a=='mine'){S.mine.push(['My style '+(S.mine.length+1),S.rate,S.pitch,`Speed ${S.rate}, pitch ${S.pitch}`]);save();toast('Voice style saved')}
+else if(a=='open'){S.text=S.scripts[i];mode=0;go(2)}
+else if(a=='dels'||a=='delv'){(a=='dels'?S.scripts:S.mine).splice(i,1);save();render();toast('Deleted')}
+else if(a=='delr'){store('readwrite').delete(+i).onsuccess=load;toast('Deleted')}
+else if(a=='fx'){fx=i;render()}else if(a=='rec')record();else if(a=='pick')$('#file').click();else if(a=='render')apply();
+else if(a=='set'){S[i]=!S[i];save();render()}
+else if(a=='wipe'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to erase';return}try{localStorage.removeItem('voxora')}catch(e){}if(db)store('readwrite').clear().onsuccess=()=>location.reload();else location.reload()}};
+$('#view').oninput=e=>{const t=e.target;if(t.id=='text'){S.text=t.value;$('#count').textContent=t.value.length+'/3000'}else if(t.dataset.k)S[t.dataset.k]=+t.value;else if(t.id=='name')S.name=t.value||'Creator';else if(t.id=='voice')S.voice=t.value;else if(t.id=='q'){q=t.value;render();const n=$('#q');n.focus();n.setSelectionRange(q.length,q.length);return}else return;save()};
+$('#view').onchange=e=>{if(e.target.id=='style'&&e.target.value){const v=[...S.mine,...PRESETS][e.target.value];S.rate=v[1];S.pitch=v[2];save();document.querySelectorAll('[data-k]').forEach(n=>n.value=S[n.dataset.k]);toast(v[0]+' selected')}if(e.target.id=='file'&&e.target.files[0]){take=e.target.files[0];render()}};
+render(1);
+</script><script>
+Object.assign(S,{vol:1,loop:false,delay:false,trim:false,boost:false,fade:false,accent:'',glass:7,size:100,still:false,chars:0,pins:[],...S});
+const TPL={Intro:'Hello and welcome. My name is ',Advert:'Big news! For a limited time only, ',Story:'Once upon a time, in a quiet little town, ',News:'Good evening. Here are tonight’s headlines. ',Birthday:'Happy birthday! Wishing you a wonderful year ahead. ',Voicemail:'Hi, I can’t take your call right now. Please leave a message. '};
+let looping=false,undo='',wait;
+const X=(n,l,on)=>`<button data-x="${n}" class="${on?'on':''}">${l}</button>`,row=h=>`<div class="row">${h}</div>`;
+const info=()=>{const w=S.text.trim().split(/\s+/).filter(Boolean).length;return `${w} words, about ${Math.ceil(w/(2.5*S.rate))} s`};
+const g0=V[2];V[2]=()=>g0()+(mode==0?card(`<b>Writing tools</b><p id="info">${info()}</p><p id="cap" aria-live="polite"></p>${row(X('pause','Pause')+X('sel','Play selection')+X('loop','Loop',S.loop)+X('delay','3 s delay',S.delay))}${row('<small>Volume</small><input type="range" data-x="vol" min="0" max="1" step=".05" value="'+S.vol+'">')}${row(X('paste','Paste')+X('copy','Copy')+X('clear',undo&&!S.text?'Undo clear':'Clear')+X('tidy','Tidy spaces')+X('txtin','Import .txt')+X('txtout','Export .txt'))}<input type="file" id="txt" accept=".txt,text/plain" hidden><h2>Templates</h2>${row(Object.keys(TPL).map(k=>`<button data-x="tpl" data-v="${k}">${k}</button>`).join(''))}`):mode==1?card(`<b>Finishing touches</b>${row(X('trim','Trim silence',S.trim)+X('boost','Boost volume',S.boost)+X('fade','Fade in and out',S.fade))}`):'');
+const g3=V[3];V[3]=()=>g3().replace('</h1>','</h1><input type="text" id="find" placeholder="Search library">');
+const g4=V[4];V[4]=()=>g4()+card(`<b>Your usage</b><p>${S.chars} characters spoken, ${S.scripts.length} scripts, ${S.mine.length} voices, ${recs.length} recordings</p>`)+card(`<b>Appearance</b>${row(['#8fe3d6','#ff9d7a','#a99bff','#f2cf66','#ff86b7'].map(c=>`<button data-x="accent" data-v="${c}" aria-label="Accent ${c}" style="background:${c};width:38px;height:38px"></button>`).join(''))}<small>Glass strength</small><input type="range" data-x="glass" min="3" max="30" value="${S.glass}"><small>Text size</small><input type="range" data-x="size" min="90" max="125" value="${S.size}">${row(X('still','Freeze background',S.still))}`)+card(`<b>Backup</b><p>Saves scripts, voices and settings. Recordings are not included.</p>${row(X('backup','Export backup')+X('restore','Restore backup'))}<input type="file" id="bak" accept=".json,application/json" hidden>`);
+function look(){const s=document.body.style;S.accent?s.setProperty('--a',S.accent):s.removeProperty('--a');S.glass==7?s.removeProperty('--g'):s.setProperty('--g',S.light?`rgba(255,255,255,${.2+S.glass/50})`:`rgba(190,215,225,${S.glass/100})`);$('#view').style.zoom=S.size/100;$('svg.bg').style.animationPlayState=S.still?'paused':'running'}
+const r0=render;render=function(a){r0(a);look();document.querySelectorAll('[data-a="delr"]').forEach(b=>b.insertAdjacentHTML('afterend',`<button data-x="share" data-v="${b.dataset.i}">Share</button><input type="text" placeholder="New name" maxlength="40"><button data-x="ren" data-v="${b.dataset.i}">Rename</button>`));document.querySelectorAll('[data-a="dels"]').forEach(b=>b.insertAdjacentHTML('afterend',`<button data-x="pin" data-v="${b.dataset.i}">Pin to top</button>`))};
+function stopAll(){looping=false;clearTimeout(wait);TTS?.cancel();wave(0)}
+speak=function(text,rate,pitch){if(!TTS)return toast('This app wrapper has no speech engine');stopAll();looping=true;const run=()=>{const u=new SpeechSynthesisUtterance(text);Object.assign(u,{rate,pitch,volume:S.vol});const v=TTS.getVoices().find(v=>v.name==S.voice);if(v)u.voice=v;u.onstart=()=>wave(1);u.onboundary=e=>{const c=$('#cap');if(c)c.textContent=text.slice(e.charIndex).split(/\s+/).slice(0,6).join(' ')};u.onerror=()=>wave(0);u.onend=()=>{wave(0);if(S.loop&&looping)wait=setTimeout(run,600)};S.chars+=text.length;save();TTS.speak(u)};if(S.delay){toast('Starting in 3 seconds');wait=setTimeout(run,3000)}else run()};
+const w0=wav;wav=b=>{let d=b.getChannelData(0).slice();if(S.trim){let a=0,z=d.length-1;while(a<z&&Math.abs(d[a])<.015)a++;while(z>a&&Math.abs(d[z])<.015)z--;d=d.slice(a,z+1)}if(S.boost){let m=0;for(const v of d)m=Math.max(m,Math.abs(v));if(m)d=d.map(v=>v*.95/m)}if(S.fade){const n=Math.min(d.length>>1,b.sampleRate*.4|0);for(let i=0;i<n;i++){d[i]*=i/n;d[d.length-1-i]*=i/n}}return w0({length:d.length,sampleRate:b.sampleRate,getChannelData:()=>d})};
+const dl=(name,text)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;a.click()};
+const setText=t=>{S.text=t.slice(0,3000);save();render()};
+$('#view').addEventListener('click',async e=>{if(e.target.closest('[data-a="stop"]'))stopAll();const b=e.target.closest('button[data-x]');if(!b)return;const k=b.dataset.x,v=b.dataset.v;
+if(['loop','delay','trim','boost','fade','still'].includes(k)){S[k]=!S[k];save();render()}
+else if(k=='pause'){if(TTS?.paused){TTS.resume();b.textContent='Pause';wave(1)}else if(TTS?.speaking){TTS.pause();b.textContent='Resume';wave(0)}}
+else if(k=='sel'){const t=$('#text'),s=t.value.slice(t.selectionStart,t.selectionEnd);s?speak(s,S.rate,S.pitch):toast('Highlight some text first')}
+else if(k=='paste'){try{setText(S.text+await navigator.clipboard.readText())}catch(x){toast('Long-press the text box to paste')}}
+else if(k=='copy'){try{await navigator.clipboard.writeText(S.text);toast('Copied')}catch(x){toast('Copy is blocked here')}}
+else if(k=='clear'){if(S.text){undo=S.text;setText('')}else if(undo)setText(undo)}
+else if(k=='tidy')setText(S.text.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim())
+else if(k=='tpl')setText((S.text?S.text+'\n':'')+TPL[v])
+else if(k=='txtin')$('#txt').click();else if(k=='txtout')dl('voxora-script.txt',S.text);
+else if(k=='accent'){S.accent=v;save();look()}
+else if(k=='pin'){S.scripts.unshift(...S.scripts.splice(+v,1));save();render()}
+else if(k=='ren'){const n=b.previousElementSibling.value.trim();if(!n)return toast('Type a new name');const r=recs.find(r=>r.id==v);store('readwrite').put({id:r.id,name:n,blob:r.blob}).onsuccess=load}
+else if(k=='share'){const r=recs.find(r=>r.id==v),f=new File([r.blob],'voxora.wav',{type:'audio/wav'});try{if(!navigator.canShare?.({files:[f]}))throw 0;await navigator.share({files:[f]})}catch(x){if(x?.name!='AbortError')toast('Sharing isn’t available here')}}
+else if(k=='backup')dl('voxora-backup.json',JSON.stringify(S));else if(k=='restore')$('#bak').click()});
+$('#view').addEventListener('input',e=>{const t=e.target,k=t.dataset.x;if(k){S[k]=+t.value;save();look()}if(t.id=='text'){const i=$('#info');if(i)i.textContent=info()}if(t.id=='find')document.querySelectorAll('#view section.card,#view div.card').forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(t.value.toLowerCase()))});
+$('#view').addEventListener('change',async e=>{const t=e.target,f=t.files?.[0];if(!f)return;if(t.id=='txt')setText(await f.text());if(t.id=='bak'){try{const d=JSON.parse(await f.text());if(!['mine','scripts','projects','fav'].every(k=>Array.isArray(d[k])))throw 0;Object.assign(S,d);save();render();toast('Backup restored')}catch(x){toast('That is not a Voxora backup')}}});
+addEventListener('keydown',e=>{if(e.ctrlKey&&e.key=='Enter'&&S.text.trim())speak(S.text,S.rate,S.pitch);else if(e.key=='Escape')stopAll();else if(!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.key>='1'&&e.key<='5')go(e.key-1)});
+render();
+</script>
+<style>
+.pri{background:linear-gradient(120deg,var(--a),#b9a8ff);color:#06100f;border:0}audio{margin-top:12px}
+@media(min-width:820px){nav{background:linear-gradient(var(--g),rgba(143,227,214,.2))}}
+</style>
+<script>
+// PUT YOUR CODE between the quotes on the MY_CODE line
+const MY_SERVER='https://round-mouse-6779.meekness873.workers.dev';
+const MY_CODE='PASTE_CODE';
+S.fish=S.fish||[];S.fid=S.fid||'';
+let player=new Audio(),url='',job=0;
+async function call(path,body){const r=await fetch(MY_SERVER+path,{method:'POST',headers:{'x-code':MY_CODE},body});if(!r.ok)throw Error('Server error '+r.status+': '+(await r.text()).slice(0,90));return r}
+const show=()=>{const o=$('#out');if(o&&url){o.src=url;$('#get').href=url}};
+const stop0=stopAll;stopAll=()=>{job++;player.pause();$('#out')?.pause();stop0()};
+speak=async(text,rate)=>{if(!S.fid)return toast('Choose a cloned voice first');stopAll();const n=job;
+ const run=async()=>{toast('Creating audio…');try{const b=await(await call('/speak',JSON.stringify({text,id:S.fid,speed:rate}))).blob();if(n!=job)return;
+  URL.revokeObjectURL(url);url=URL.createObjectURL(b);player.src=url;player.volume=S.vol;player.loop=S.loop;player.onplay=()=>wave(1);player.onpause=player.onended=()=>wave(0);
+  S.chars+=text.length;save();show();await player.play().catch(()=>toast('Tap play on the audio bar'))}catch(e){toast(e.message)}};
+ S.delay?setTimeout(()=>n==job&&run(),3000):run()};
+const mine=()=>S.fish.map((v,i)=>card(`<b>${esc(v.name)}</b>${v.id==S.fid?' <small>Selected</small>':''}<div class="row"><button data-f="use" data-i="${i}">Use</button><button data-f="del" data-i="${i}">Remove</button></div>`)).join('')||card('<p>No voices yet. Create one in Studio, Voice match.</p>');
+TABS[1][0]='Voices';$('#nav [data-t="1"] span').textContent='Voices';$('#nav [data-t="1"]').setAttribute('aria-label','Voices');
+V[1]=()=>`<h1>Voices</h1>${mine()}<h2>Add a voice by ID</h2>${card('<input type="text" id="vid" placeholder="Fish Audio voice ID"><input type="text" id="vlabel" maxlength="30" placeholder="Name it"><div class="row"><button class="pri" data-f="add">Add voice</button></div>')}`;
+const v2=V[2];V[2]=()=>{let h=v2();
+ if(mode==0)h=h.replace(/<select id="style"[\s\S]*?<\/select><select id="voice"[\s\S]*?<\/select>/,`<select id="fid" aria-label="Voice"><option value="">Choose a cloned voice</option>${S.fish.map(v=>`<option value="${esc(v.id)}" ${v.id==S.fid?'selected':''}>${esc(v.name)}</option>`).join('')}</select>`)
+  .replace(/<div class="row"><small>Pitch<\/small>[\s\S]*?<\/div>/,'').replace(/<button data-a="mine">[^<]*<\/button>/,'').replace(/<p id="cap"[^>]*><\/p>/,'')+card('<audio id="out" controls></audio><div class="row"><a id="get" download="voxora.mp3" style="color:var(--a)">Download MP3</a></div>');
+ if(mode==2)h=h.replace(/Voxora copies how[^<]*/,'Your audio is uploaded to Fish Audio to clone the voice.');
+ return h};
+const v3=V[3];V[3]=()=>v3().replace(/<h2>My voice styles<\/h2>[\s\S]*?<h2>Scripts<\/h2>/,'<h2>Scripts</h2>');
+const v4=V[4];V[4]=()=>v4().replace('Nothing is uploaded.','Cloning and speech send your audio or text to Fish Audio.').replace(`${S.mine.length} voices`,`${S.fish.length} voices`);
+async function clone(){const name=$('#vname').value.trim();if(!take||!name||!$('#ok').checked)return toast('Add audio, a name, and tick the box');
+ toast('Uploading your voice…');try{const c=new AudioContext(),f=new FormData();f.append('audio',wav(await c.decodeAudioData(await take.arrayBuffer())),'voice.wav');f.append('title',name);c.close();
+ const d=await(await call('/clone',f)).json();S.fish.push({id:d._id,name});S.fid=d._id;save();mode=0;render(1);toast(name+' is ready')}catch(e){toast(e.message)}}
+$('#view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f,i=+b.dataset.i;
+ if(b.dataset.a=='match'){e.stopPropagation();clone()}
+ if(b.dataset.x=='pause'){e.stopPropagation();player.paused?player.play():player.pause()}
+ if(f=='use'){S.fid=S.fish[i].id;save();mode=0;go(2)}
+ if(f=='del'){const[v]=S.fish.splice(i,1);if(S.fid==v.id)S.fid='';save();render()}
+ if(f=='add'){const id=$('#vid').value.trim(),name=$('#vlabel').value.trim();if(!id||!name)return toast('Enter an ID and a name');S.fish.push({id,name});S.fid=id;save();render()}},true);
+$('#view').addEventListener('change',e=>{if(e.target.id=='fid'){S.fid=e.target.value;save()}});
+const go0=go;go=i=>{if(i!=tab)stopAll();go0(i)};
+const r1=render;render=a=>{r1(a);show()};
+render();
+</script>
+<script type="module" src="cloud.js"></script>
+</body></html>
